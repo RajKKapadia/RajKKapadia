@@ -11,6 +11,7 @@ I build production AI agents, conversational systems, and full-stack AI products
 [![Personal Website](https://img.shields.io/badge/Personal_Website-rajkapadia.com-0f766e?style=for-the-badge&logo=googlechrome&logoColor=white)](https://rajkapadia.com)
 [![TrishiAI](https://img.shields.io/badge/TrishiAI-AI_Agent_Company-1d4ed8?style=for-the-badge&logo=openai&logoColor=white)](https://trishiai.com)
 [![Calorie Buddy AI](https://img.shields.io/badge/Calorie_Buddy_AI-Live_Product-16a34a?style=for-the-badge&logo=telegram&logoColor=white)](https://caloriebuddy.trishiai.com)
+[![Real Estate AI](https://img.shields.io/badge/Real_Estate_AI-TrishiAI_Product-ea580c?style=for-the-badge&logo=homeassistant&logoColor=white)](https://realestateai.trishiai.com)
 
 [![GitHub](https://img.shields.io/badge/GitHub-RajKKapadia-181717?style=flat-square&logo=github)](https://github.com/RajKKapadia)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-rajkkapadia-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/rajkkapadia/)
@@ -33,6 +34,12 @@ I build production AI agents, conversational systems, and full-stack AI products
 - Operate the product through a TypeScript monorepo with a Telegram bot, background workers, public Next.js site, protected admin dashboard, PostgreSQL, Redis, and Docker.
 
 [Explore the product](https://caloriebuddy.trishiai.com) · [Open the Telegram bot](https://t.me/CalorieBuddyAI_Bot)
+
+### [Real Estate AI](https://realestateai.trishiai.com)
+
+A TrishiAI product that applies AI agents and conversational workflows to real estate.
+
+[Explore Real Estate AI](https://realestateai.trishiai.com)
 
 ### [TrishiAI](https://trishiai.com)
 
@@ -107,7 +114,7 @@ I share practical AI engineering, chatbot, LLM, and agent-development walkthroug
 
 - Personal website: [rajkapadia.com](https://rajkapadia.com)
 - Company: [trishiai.com](https://trishiai.com)
-- Product: [caloriebuddy.trishiai.com](https://caloriebuddy.trishiai.com)
+- Products: [caloriebuddy.trishiai.com](https://caloriebuddy.trishiai.com) · [realestateai.trishiai.com](https://realestateai.trishiai.com)
 - X: [@RaajKapadia](https://x.com/RaajKapadia)
 - LinkedIn: [linkedin.com/in/rajkkapadia](https://www.linkedin.com/in/rajkkapadia/)
 - YouTube: [youtube.com/@rajkkapadia](https://www.youtube.com/channel/UCOT01XvBSj12xQsANtTeAcQ)
