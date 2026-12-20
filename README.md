@@ -30,31 +30,47 @@ I build production AI agents, conversational systems, and full-stack AI products
 - **Log naturally:** describe a meal in your own words, send a food photo or workout screenshot, or record a voice note.
 - **Approval before logging:** the bot shows its calorie and macro estimate and saves nothing until you confirm or adjust it.
 - **Progress on demand:** daily goal status, weekly and monthly summaries, and a weight journey, through commands or plain questions.
-- **Personal reminders:** "Remind me to take my protein shake every day at 5 PM" is scheduled in your profile timezone and managed with `/reminders`.
-- **Nutrition MCP connector:** give a compatible AI client read-only OAuth access to your calories, macros, and targets through `/connections`; individual food entries need separate approval, and access can be revoked at any time.
-- **Habit features:** logging streaks, opt-in country leaderboards under a public alias, private weekly recaps, and in-chat release announcements.
-- **Free plan:** 10 AI messages every day.
-- Built as a TypeScript monorepo with the OpenAI Agents SDK, a Telegram bot, background workers, a public Next.js site, a protected admin dashboard, PostgreSQL, Redis, and Docker.
+- **Personal reminders:** one-time, daily, or relative ("in 20 minutes") reminders scheduled in your profile timezone, with change-time, skip-today, and stop controls in `/reminders`.
+- **Personalized memory:** a background worker uses an extraction agent to save facts the user states explicitly (food preferences, motivations, and how they like to be coached) into Qdrant, so the coach remembers them across conversations. Live extraction evals check it.
+- **Nutrition MCP server:** an optional read-only MCP service with Telegram Login OAuth lets a compatible AI client read daily calories, macros, and targets; individual food entries need separate approval, and `/connections` revokes access.
+- **Habit features:** logging streaks, opt-in country leaderboards under a public alias, private weekly recaps, milestone recognition, and in-chat product announcements.
+- **Free plan:** 10 AI messages every day, enforced before any media or AI work, with shared database-backed request budgets.
+- **Architecture:** pnpm + Turborepo monorepo with a grammY Telegram bot, reminder and memory workers, a public Next.js site, a protected admin dashboard, shared Drizzle/PostgreSQL packages, Redis, Qdrant, and Docker Compose, with a separate least-privilege database role per service.
+
+`TypeScript` `OpenAI Agents SDK` `grammY` `MCP` `Next.js` `PostgreSQL` `Drizzle` `Redis` `Qdrant` `Docker`
 
 [Explore the product](https://caloriebuddy.trishiai.com) · [Open the Telegram bot](https://t.me/CalorieBuddyAI_Bot)
 
 ### [Real Estate AI](https://realestateai.trishiai.com)
 
-A 24/7 AI sales agent for real estate builders, starting in Gujarat. Buyers message after office hours; RealEstateAI answers them instantly and hands the sales team a confirmed callback.
+A multi-tenant project catalog and 24/7 AI sales assistant for real estate builders, starting in Gujarat. Buyers message after office hours; RealEstateAI answers instantly and hands the sales team a confirmed callback.
 
-- **One agent, four channels:** website chat widget (one script tag), WhatsApp (official Business Platform / Cloud API), Instagram DMs, and Facebook Messenger, with the same answers everywhere.
-- **Grounded answers:** configurations, prices, location, amenities, and brochures come only from the builder's project data, with no made-up prices; when it doesn't know, it offers a callback.
-- **Voice in, voice out:** buyers send a WhatsApp voice note and get a spoken reply; English, Hinglish, and other languages are supported.
-- **Confirmed callbacks:** the buyer confirms their name and number, and the lead arrives with an AI summary of budget, BHK, and preferred location. Leads move from Potential to Callback or Site visit automatically.
-- **Sales dashboard:** every lead from every channel in one place, with password-protected phone numbers and an activity log of every reveal. The team can reply in the same WhatsApp chat at any time.
-- Built to help the sales team, not replace it: the AI handles first replies and brochures, people handle calls, site visits, and closing.
-- **Free 30-day pilot** on one project, with no payment or card; plans start at ₹14,500 per month per builder with all channels and features.
+- **One agent, four channels:** a website chat widget (one script tag), WhatsApp Cloud API, Instagram DMs, and Facebook Messenger, with the same answers everywhere.
+- **Grounded answers:** configurations, prices, location, amenities, and brochures come only from the builder's published project data. Brochures go out as approved download links that expire after 24 hours.
+- **Voice in, voice out:** the worker transcribes buyer voice notes on social channels, runs the same agent, and replies with generated audio. English, Hinglish, and other languages are supported.
+- **Confirmed callbacks:** a lead moves from Potential to Callback or Site visit only after the buyer confirms with a one-time code. AI conversation summaries capture property type, BHK, preferred areas, and budget.
+- **Sales team workspace:** salesperson accounts, a shared lead list, dated follow-up comments, replies from the dashboard inside the 24-hour window, and password-confirmed phone reveals recorded in an activity log.
+- **Security:** Cloudflare Turnstile on the widget, TOTP for admin sign-in, an audit log, encrypted Meta credentials with key rotation, least-privilege database roles, an isolated no-network voice decoder, strict CSP headers, retention rules, and one-click buyer data erasure.
+- **Buyer agent evaluation:** a scripted eval suite runs multi-turn buyer scenarios against a synthetic catalog and produces an HTML report with baseline regression tracking.
+- **Free 30-day pilot** on one project; plans start at ₹14,500 per month per builder with all channels included.
+
+`TypeScript` `Next.js` `OpenAI Agents SDK` `Better Auth` `PostgreSQL` `Drizzle` `Redis` `S3` `Docker`
 
 [Explore Real Estate AI](https://realestateai.trishiai.com) · [Book a 15-minute demo](https://calendly.com/rajkapadia/15mins)
 
 ### [Customer Support Platform](https://customersupport.trishiai.com)
 
-TrishiAI's customer support platform, which brings the support and CX automation work TrishiAI delivers for clients into a product of its own.
+**Support Workspace**, an AI customer support platform for online stores and service businesses. An AI agent replies on the website and messaging apps using the merchant's own documents, products, and offers, and a person can step into the same chat at any time.
+
+- **Four channels, one inbox:** an embeddable website chat widget plus WhatsApp Cloud API, Messenger, and Instagram, with a live inbox, filters, contact tags, and the 24-hour reply window shown on every chat.
+- **Answers from the merchant's records:** policy answers come from uploaded PDFs with file and page citations (Qdrant vector search); prices, variants, and live stock come from Shopify or a manual catalog; coupon codes are offered only while they are valid.
+- **Human takeover:** when the answer isn't in the data, or a customer asks for a person, the chat is flagged **Needs reply**. Taking over stops the AI mid-reply; **Return to AI** hands it back. On-demand summaries help with long chats.
+- **Files and media:** customers can send images, PDFs, and MP4s up to 15 MB, scanned by ClamAV and routed to a human rather than the AI. An approved media library is available for agent replies.
+- **Security and privacy:** an isolated workspace per business, mandatory two-step sign-in, owner-assisted recovery, an audit log, encrypted Shopify and Meta credentials, signed webhooks, five-minute private file links, retention controls, and per-chat data deletion.
+- **AI controls:** OpenAI Agents SDK with daily call and spend budgets, `store: false`, contact form values and attachments kept out of prompts, and customer messages treated as data rather than instructions.
+- **Architecture:** a Bun and TypeScript API, a pg-boss worker, React admin and widget apps, PostgreSQL with Drizzle, Qdrant, ClamAV, Caddy, and Docker Compose, plus an Astro marketing site.
+
+`TypeScript` `Bun` `OpenAI Agents SDK` `React` `PostgreSQL` `pg-boss` `Qdrant` `Shopify` `Meta APIs` `Docker`
 
 [Explore the Customer Support Platform](https://customersupport.trishiai.com)
 
@@ -68,6 +84,7 @@ I founded TrishiAI (Trishi Infotech Pvt Ltd, Gandhinagar, Gujarat) to design, sh
 - **Use cases:** customer support automation, operations copilots, sales and lead qualification, and internal knowledge assistants.
 - **Delivery process:** Discover → Architect → Build → Launch and improve.
 - **Own products:** Calorie Buddy, RealEstateAI, and the Customer Support Platform run the same agent, channel, and voice patterns TrishiAI delivers for clients.
+- **Company site:** Next.js 16 and Tailwind CSS, with dedicated service and product pages, schema.org structured data, generated Open Graph images, and a sitemap.
 
 [Explore TrishiAI](https://www.trishiai.com) · [Book a discovery call](https://calendly.com/rajkapadia/15mins)
 
@@ -77,9 +94,11 @@ My personal site for AI consulting, where I help founders and product teams turn
 
 - **Consulting services:** AI agent systems, LLM applications, conversational AI, and full-stack AI products.
 - **Ways to work together:** prototype-to-production audits, end-to-end AI product builds, webhook and chatbot systems, and LLM workflow rescue.
-- **Selected work, recent YouTube tutorials, and courses** in one place, with a contact form and a direct booking link.
+- **Selected work, recent YouTube tutorials, and courses** in one place, with a contact form, WhatsApp contact, and a direct booking link.
+- **Free resources library:** source code, project files, and tutorial assets unlocked by email, with consent-based newsletter signup and one-click unsubscribe.
+- Built with Next.js 16, React 19, Tailwind CSS, Framer Motion, light and dark themes, Zod-validated API routes, and Google Sheets as a lightweight lead store.
 
-[Visit rajkapadia.com](https://rajkapadia.com) · [Book a consulting call](https://topmate.io/raj_kapadia/522909)
+[Visit rajkapadia.com](https://rajkapadia.com) · [Free resources](https://www.rajkapadia.com/resources) · [Book a consulting call](https://topmate.io/raj_kapadia/522909)
 
 ## Selected engineering work
 
